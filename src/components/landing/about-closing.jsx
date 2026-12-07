@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import { Link as RouterLink } from 'react-router-dom';
@@ -60,4 +61,4 @@ function AboutClosing({ message, buttonLabel, buttonTo }) {
   );
 }
 
-export default AboutClosing;
+export default memo(AboutClosing);

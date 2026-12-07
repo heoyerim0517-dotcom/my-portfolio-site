@@ -20,6 +20,7 @@ function Navigation() {
   return (
     <Box
       component="nav"
+      aria-label="주요 메뉴"
       sx={ {
         position: 'sticky',
         top: 0,

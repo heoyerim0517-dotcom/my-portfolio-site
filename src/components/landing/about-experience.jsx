@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import Box from '@mui/material/Box';
 import Chip from '@mui/material/Chip';
 import Grid from '@mui/material/Grid';
@@ -18,7 +19,7 @@ function AboutExperience({ experiences, tools }) {
   return (
     <Box component="section" sx={ { width: '100%' } }>
       <Reveal>
-        <SectionHeading label="05 · Experience" title="경험과 도구" />
+        <SectionHeading label="06 · Experience" title="경험과 도구" />
       </Reveal>
 
       <Grid container spacing={ { xs: 3, md: 4 } }>
@@ -76,4 +77,4 @@ function AboutExperience({ experiences, tools }) {
   );
 }
 
-export default AboutExperience;
+export default memo(AboutExperience);

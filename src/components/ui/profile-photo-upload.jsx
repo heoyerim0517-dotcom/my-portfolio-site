@@ -38,6 +38,12 @@ function ProfilePhotoUpload({ photo, name, onChangePhoto }) {
     }
   };
 
+  const handleImageError = () => {
+    setErrorMessage('사진을 불러오지 못했어요. 다른 사진을 선택해 주세요.');
+    releasePhoto();
+    onChangePhoto('');
+  };
+
   const handleFileChange = (event) => {
     const file = event.target.files?.[0];
     event.target.value = '';
@@ -96,6 +102,9 @@ function ProfilePhotoUpload({ photo, name, onChangePhoto }) {
             component="img"
             src={ photo }
             alt={ `${ name } 프로필 사진` }
+            loading="lazy"
+            decoding="async"
+            onError={ handleImageError }
             sx={ { width: '100%', height: '100%', objectFit: 'cover' } }
           />
         ) : (

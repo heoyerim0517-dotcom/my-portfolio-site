@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import Box from '@mui/material/Box';
 import Grid from '@mui/material/Grid';
 import Reveal from '../ui/reveal.jsx';
@@ -107,4 +108,4 @@ function AboutProcess({ steps, communicationCase }) {
   );
 }
 
-export default AboutProcess;
+export default memo(AboutProcess);

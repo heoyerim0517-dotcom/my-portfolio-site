@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import Box from '@mui/material/Box';
 import Reveal from '../ui/reveal.jsx';
 import SectionHeading from '../ui/section-heading.jsx';
@@ -48,4 +49,4 @@ function AboutPrinciples({ principles }) {
   );
 }
 
-export default AboutPrinciples;
+export default memo(AboutPrinciples);

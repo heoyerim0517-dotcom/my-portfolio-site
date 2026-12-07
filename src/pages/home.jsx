@@ -1,34 +1,24 @@
 import Box from '@mui/material/Box';
+import HomeAboutSection from '../components/landing/home-about-section.jsx';
 import HomeSection from '../components/landing/home-section.jsx';
+import HomeSkillsSection from '../components/landing/home-skills-section.jsx';
 
 /**
- * Home 페이지에 표시할 5개 섹션 데이터
+ * Hero 섹션 데이터 (아직 개발 전, 안내 카드로 표시)
  */
-const SECTIONS = [
-  {
-    id: 'hero',
-    role: 'Section 01 · 메인 소개',
-    title: 'Hero',
-    description: '여기는 Hero 섹션입니다. 메인 비주얼, 이름, 간단 소개가 들어갈 예정입니다.',
-    background: 'var(--color-bg-primary)',
-    isDark: true,
-  },
-  {
-    id: 'about',
-    role: 'Section 02 · 자기소개',
-    title: 'About Me',
-    description: "여기는 About Me 섹션입니다. 간단한 자기소개와 '더 알아보기' 버튼이 들어갈 예정입니다.",
-    background: 'var(--color-bg-dark)',
-    isDark: false,
-  },
-  {
-    id: 'skills',
-    role: 'Section 03 · 기술 스택',
-    title: 'Skill Tree',
-    description: '여기는 Skill Tree 섹션입니다. 기술 스택을 트리나 프로그레스바로 시각화할 예정입니다.',
-    background: 'var(--color-bg-secondary)',
-    isDark: true,
-  },
+const HERO_SECTION = {
+  id: 'hero',
+  role: 'Section 01 · 메인 소개',
+  title: 'Hero',
+  description: '여기는 Hero 섹션입니다. 메인 비주얼, 이름, 간단 소개가 들어갈 예정입니다.',
+  background: 'var(--color-bg-primary)',
+  isDark: true,
+};
+
+/**
+ * About Me, Skill Tree 아래에 이어지는 섹션 데이터 (아직 개발 전, 안내 카드로 표시)
+ */
+const TAIL_SECTIONS = [
   {
     id: 'projects',
     role: 'Section 04 · 대표 작품',
@@ -49,6 +39,7 @@ const SECTIONS = [
 
 /**
  * Home 페이지 (5개 섹션을 세로로 나열)
+ * About Me, Skill Tree 섹션은 About Me 탭과 같은 Context 데이터를 보여준다.
  *
  * Example usage:
  * <Route path="/" element={ <Home /> } />
@@ -56,7 +47,10 @@ const SECTIONS = [
 function Home() {
   return (
     <Box sx={ { width: '100%' } }>
-      { SECTIONS.map((section) => (
+      <HomeSection { ...HERO_SECTION } />
+      <HomeAboutSection />
+      <HomeSkillsSection />
+      { TAIL_SECTIONS.map((section) => (
         <HomeSection key={ section.id } { ...section } />
       )) }
     </Box>
